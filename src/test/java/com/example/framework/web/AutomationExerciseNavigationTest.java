@@ -1,5 +1,7 @@
 package com.example.framework.web;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -10,6 +12,8 @@ import org.testng.annotations.Test;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
+@Epic("Web")
+@Feature("Navigation and contact")
 public class AutomationExerciseNavigationTest extends AutomationExerciseTestBase {
     @Test(groups = {"web", "web-navigation"})
     public void testCase06ContactUsForm() throws IOException {

@@ -2,11 +2,15 @@ package com.example.framework.web;
 
 import java.util.List;
 import org.openqa.selenium.By;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.testng.annotations.Test;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
+@Epic("Web")
+@Feature("Product discovery")
 public class AutomationExerciseProductTest extends AutomationExerciseTestBase {
     @Test(groups = {"web", "web-products"})
     public void testCase08VerifyProductsAndProductDetails() {

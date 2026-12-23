@@ -3,11 +3,15 @@ package com.example.framework.web;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.testng.annotations.Test;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
+@Epic("Web")
+@Feature("Cart")
 public class AutomationExerciseCartTest extends AutomationExerciseTestBase {
     @Test(groups = {"web", "web-cart"})
     public void testCase10SubscribeOnHomePage() {

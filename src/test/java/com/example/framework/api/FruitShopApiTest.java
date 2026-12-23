@@ -1,6 +1,8 @@
 package com.example.framework.api;
 
 import com.example.framework.config.Config;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import io.restassured.response.Response;
 import java.io.File;
 import java.nio.file.Files;
@@ -17,6 +19,8 @@ import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.isEmptyOrNullString;
 import static org.testng.Assert.assertTrue;
 
+@Epic("API")
+@Feature("Fruit Shop")
 public class FruitShopApiTest {
     private static final int MISSING_ID = 999999;
     private final FruitShopClient api = new FruitShopClient();

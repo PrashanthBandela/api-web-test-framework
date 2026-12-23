@@ -7,6 +7,12 @@
 [![Selenium 4.55.0](https://img.shields.io/badge/Selenium-4.55.0-43B02A?logo=selenium&logoColor=white)](https://www.selenium.dev/)
 [![REST Assured 7.0.1](https://img.shields.io/badge/REST_Assured-7.0.1-4B32C3)](https://rest-assured.io/)
 [![TestNG 7.13.0](https://img.shields.io/badge/TestNG-7.13.0-EF6C00)](https://testng.org/)
+[![API and web tests](https://github.com/PrashanthBandela/api-web-test-framework/actions/workflows/api-web-tests.yml/badge.svg)](https://github.com/PrashanthBandela/api-web-test-framework/actions/workflows/api-web-tests.yml)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Allure%20report-222?logo=github)](https://prashanthbandela.github.io/api-web-test-framework/)
+
+### [VIEW THE LIVE API AND WEB REPORT](https://prashanthbandela.github.io/api-web-test-framework/)
+
+[![View API and web report](https://img.shields.io/badge/VIEW_LIVE-API_AND_WEB_REPORT-4B32C3?style=for-the-badge&logo=githubpages&logoColor=white)](https://prashanthbandela.github.io/api-web-test-framework/)
 
 A Java test project combining positive and negative REST Assured checks for the Fruit Shop API with
 Selenium automation for all 26 published AutomationExercise scenarios, built with Maven and TestNG.
@@ -175,8 +181,9 @@ access and may occasionally be unavailable.
 
 ## 4. View results
 
-Each Maven test run creates TestNG results and Allure results for the selected tests. To generate
-and open the **Allure report**, run:
+Each Maven test run creates TestNG results and Allure results for the selected tests. The Allure
+report groups cases under API and web feature labels; failed browser tests include a screenshot and
+the current page URL as attachments. To generate and open the **Allure report**, run:
 
 ```powershell
 mvn allure:serve
@@ -199,10 +206,10 @@ generated Allure report. Generate it again after the run. A filtered run reports
 tests. Allure groups retries under one test and may show configuration failures separately, so its
 status breakdown can differ from Maven's.
 
-### GitHub Actions workflow
+### GitHub Actions and published report
 
-[`api-web-tests.yml`](.github/workflows/api-web-tests.yml) runs manually via
-**Actions → API and web tests → Run workflow**. The
+[Run the API and web tests workflow](https://github.com/PrashanthBandela/api-web-test-framework/actions/workflows/api-web-tests.yml)
+manually via **Actions → API and web tests → Run workflow**. The
 `api-and-web-integration-tests` job uses Java 21 and Chrome to run both TestNG
 groups against the default live API and website. It uses the `integration`
 environment; configure any required environment approvals in GitHub. It does
@@ -212,8 +219,10 @@ The job uploads available TestNG and raw Allure results as
 `api-web-test-results`, including after test failure. It also generates and
 uploads `api-web-allure-report` when Allure results are available. The
 `deploy-allure-report` job publishes a successfully generated report from a
-default-branch manual run, even if tests fail. Before the first deployment,
-enable **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+default-branch manual run, even if tests fail. The published report is available
+at [GitHub Pages](https://prashanthbandela.github.io/api-web-test-framework/).
+Before the first deployment, enable
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
 Reports can contain request data, browser details, and attachments; Pages may
 be public, so publish only non-sensitive test results. These tests modify shared
 services, and failed or interrupted runs may leave test data behind.

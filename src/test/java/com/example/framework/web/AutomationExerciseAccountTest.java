@@ -1,9 +1,13 @@
 package com.example.framework.web;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.testng.annotations.Test;
 
 import static org.testng.Assert.assertTrue;
 
+@Epic("Web")
+@Feature("Account management")
 public class AutomationExerciseAccountTest extends AutomationExerciseTestBase {
     @Test(groups = {"web", "web-account"})
     public void testCase01RegisterUser() {
