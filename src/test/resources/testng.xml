@@ -1,0 +1,23 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="API and Web tests" parallel="tests" thread-count="2">
+  <test name="API" parallel="methods" thread-count="${api.threads}">
+    <groups>
+      <run>
+        <include name="${testng.groups}"/>
+      </run>
+    </groups>
+    <packages>
+      <package name="com.example.framework.api"/>
+    </packages>
+  </test>
+  <test name="Web" parallel="classes" thread-count="${web.threads}">
+    <groups>
+      <run>
+        <include name="${testng.groups}"/>
+      </run>
+    </groups>
+    <packages>
+      <package name="com.example.framework.web"/>
+    </packages>
+  </test>
+</suite>
