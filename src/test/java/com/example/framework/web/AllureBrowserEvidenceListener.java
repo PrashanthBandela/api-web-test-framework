@@ -1,7 +1,6 @@
 package com.example.framework.web;
 
 import io.qameta.allure.Allure;
-import io.qameta.allure.AttachmentOptions;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.logging.Level;
@@ -28,14 +27,12 @@ public class AllureBrowserEvidenceListener implements ITestListener {
         try {
             if (driver instanceof TakesScreenshot screenshotDriver) {
                 byte[] screenshot = screenshotDriver.getScreenshotAs(OutputType.BYTES);
-                Allure.attachment("Browser screenshot", "image/png",
-                        new ByteArrayInputStream(screenshot),
-                        AttachmentOptions.withFileExtension(".png"));
+                Allure.addAttachment("Browser screenshot", "image/png",
+                        new ByteArrayInputStream(screenshot), ".png");
             }
             String currentUrl = driver.getCurrentUrl();
-            Allure.attachment("Browser URL", "text/plain",
-                    new ByteArrayInputStream(currentUrl.getBytes(StandardCharsets.UTF_8)),
-                    AttachmentOptions.withFileExtension(".txt"));
+            Allure.addAttachment("Browser URL", "text/plain",
+                    new ByteArrayInputStream(currentUrl.getBytes(StandardCharsets.UTF_8)), ".txt");
         } catch (WebDriverException e) {
             LOGGER.log(Level.WARNING, "Could not capture browser evidence for failed test "
                     + result.getName(), e);

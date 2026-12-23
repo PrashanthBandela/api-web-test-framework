@@ -32,7 +32,7 @@ of every source and configuration file.
 | Jackson 2.23.1 | JSON serialization for API request bodies. |
 | Chrome and Selenium Manager | Browser execution and automatic ChromeDriver management. |
 | Maven Surefire 3.5.2 | Runs TestNG tests and generates test reports. |
-| Allure TestNG 3.2.0 and Allure Maven 3.2.1 | Generate an interactive report alongside TestNG's report. |
+| Allure TestNG 2.35.6 and Allure Maven 2.18.0 | Generate the classic Allure Report 2 interface alongside TestNG's report. |
 | Predic8 Fruit Shop API | Public REST API described by the included OpenAPI 3.0.3 specification. |
 | AutomationExercise | Public practice e-commerce site used by the browser scenarios. |
 
@@ -181,8 +181,8 @@ access and may occasionally be unavailable.
 
 ## 4. View results
 
-Each Maven test run creates TestNG results and Allure results for the selected tests. The Allure
-report groups cases under API and web feature labels; failed browser tests include a screenshot and
+Each Maven test run creates TestNG results and Allure results for the selected tests. The classic
+Allure Report 2 interface groups cases under API and web feature labels; failed browser tests include a screenshot and
 the current page URL as attachments. To generate and open the **Allure report**, run:
 
 ```powershell
@@ -190,7 +190,7 @@ mvn allure:serve
 ```
 
 This starts a local server; press `Ctrl+C` to stop it. The first report generation downloads the
-Allure runtime and its private Node.js runtime, so it requires internet access. Alternatively, run
+Allure command-line runtime, so it requires internet access. Alternatively, run
 `mvn allure:report` to generate files under `target\site\allure-maven-plugin`; serve those files over
 HTTP to view them.
 
