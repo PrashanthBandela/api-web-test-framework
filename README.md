@@ -20,21 +20,21 @@ Selenium automation for all 26 published AutomationExercise scenarios, built wit
 See [Architecture and flowcharts](docs/architecture.md) for diagrams, test flows, and an explanation
 of every source and configuration file.
 
-## Technology and tools
+## Software used and installation
 
-| Technology or tool | Use |
-| --- | --- |
-| Java 21 | Language and compilation target; install a JDK as described under [Prerequisites](#1-prerequisites). |
-| Maven 3.8+ | Dependency management and build; downloads the Java test libraries from `pom.xml`. |
-| TestNG 7.13.0 | Test framework and API/web test groups. |
-| Selenium WebDriver 4.55.0 | Browser automation for web tests; managed by Maven. |
-| REST Assured 7.0.1 with JSON path GPath | HTTP requests, API testing, and JSON response assertions; managed by Maven. |
-| Jackson 2.23.1 | JSON serialization for API request bodies. |
-| Chrome and Selenium Manager | Browser execution and automatic ChromeDriver management. |
-| Maven Surefire 3.5.2 | Runs TestNG tests and generates test reports. |
-| Allure TestNG 2.35.6 and Allure Maven 2.18.0 | Generate the classic Allure Report 2 interface alongside TestNG's report. |
-| Predic8 Fruit Shop API | Public REST API described by the included OpenAPI 3.0.3 specification. |
-| AutomationExercise | Public practice e-commerce site used by the browser scenarios. |
+| Software | What it does here | Install |
+| --- | --- | --- |
+| Java 21 | Language and compilation target. | Install a JDK from [Eclipse Temurin](https://adoptium.net/temurin/releases/), configure `JAVA_HOME` and `PATH`, then verify with `java -version`; see [Prerequisites](#1-prerequisites). |
+| Maven 3.8+ | Dependency management and build. | Install from the [Maven guide](https://maven.apache.org/install.html), add `bin` to `PATH`, and verify with `mvn -version`. Maven downloads the test libraries declared in `pom.xml`. |
+| TestNG 7.13.0 | Test framework and API/web test groups. | Managed by Maven; downloaded on the first `mvn test`. |
+| Selenium WebDriver 4.55.0 | Browser automation for web tests. | Managed by Maven. Install [Google Chrome](https://www.google.com/chrome/); Selenium Manager obtains a matching ChromeDriver when needed. |
+| REST Assured 7.0.1 with JSON path GPath | HTTP requests, API testing, and JSON response assertions. | Managed by Maven; no separate installer is needed. |
+| Jackson 2.23.1 | JSON serialization for API request bodies. | Managed by Maven; no separate installer is needed. |
+| Chrome and Selenium Manager | Browser execution and automatic ChromeDriver management. | Install Chrome; Selenium Manager is included with Selenium and manages the driver. |
+| Maven Surefire 3.5.2 | Runs TestNG tests and generates test reports. | Managed by Maven through `pom.xml`. |
+| Allure TestNG 2.35.6 and Allure Maven 2.18.0 | Generate the classic Allure Report 2 interface alongside TestNG's report. | Managed by Maven through `pom.xml`. |
+| Predic8 Fruit Shop API | Public REST API described by the included OpenAPI 3.0.3 specification. | No local install; tests require network access to the API. |
+| AutomationExercise | Public practice e-commerce site used by the browser scenarios. | No local install; tests require network access to the site. |
 
 ## Architecture
 
