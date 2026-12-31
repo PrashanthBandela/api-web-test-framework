@@ -24,11 +24,11 @@ of every source and configuration file.
 
 | Technology or tool | Use |
 | --- | --- |
-| Java 21 | Language and compilation target. |
-| Maven 3.8+ | Dependency management and build. |
+| Java 21 | Language and compilation target; install a JDK as described under [Prerequisites](#1-prerequisites). |
+| Maven 3.8+ | Dependency management and build; downloads the Java test libraries from `pom.xml`. |
 | TestNG 7.13.0 | Test framework and API/web test groups. |
-| Selenium WebDriver 4.55.0 | Browser automation for web tests. |
-| REST Assured 7.0.1 with JSON path GPath | HTTP requests, API testing, and JSON response assertions. |
+| Selenium WebDriver 4.55.0 | Browser automation for web tests; managed by Maven. |
+| REST Assured 7.0.1 with JSON path GPath | HTTP requests, API testing, and JSON response assertions; managed by Maven. |
 | Jackson 2.23.1 | JSON serialization for API request bodies. |
 | Chrome and Selenium Manager | Browser execution and automatic ChromeDriver management. |
 | Maven Surefire 3.5.2 | Runs TestNG tests and generates test reports. |
@@ -84,8 +84,9 @@ properties taking precedence over `framework.properties`. The filtered TestNG su
 - Google Chrome for web tests. Selenium Manager obtains a matching ChromeDriver when needed.
 - Network access to Maven Central and the test targets.
 
-Install [Java](https://adoptium.net/) and [Maven](https://maven.apache.org/install.html) if needed,
-then open a new PowerShell window and verify:
+Install a [Java JDK](https://adoptium.net/temurin/releases/) and
+[Maven](https://maven.apache.org/install.html) if needed, then open a new
+PowerShell window and verify:
 
 ```powershell
 java -version
@@ -94,7 +95,8 @@ mvn -version
 
 If either command is not recognized, add its installation's `bin` directory to `PATH` and reopen
 PowerShell. Set `JAVA_HOME` to the JDK directory if Maven cannot find Java. The first run downloads
-Maven dependencies; the first web run may also download a matching ChromeDriver.
+Maven dependencies; install [Google Chrome](https://www.google.com/chrome/) for web tests. Selenium
+Manager obtains a matching ChromeDriver when needed.
 
 ## 2. Open the project directory
 
