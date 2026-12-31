@@ -54,7 +54,12 @@ public abstract class AutomationExerciseTestBase {
                     "window.localStorage.clear(); window.sessionStorage.clear();");
         }
         driver.manage().deleteAllCookies();
-        page.openHome();
+        try {
+            page.openHome();
+        } catch (RuntimeException failure) {
+            AllureBrowserEvidenceListener.captureEvidence(driver, "openFreshSession");
+            throw failure;
+        }
     }
 
     @AfterMethod(alwaysRun = true)

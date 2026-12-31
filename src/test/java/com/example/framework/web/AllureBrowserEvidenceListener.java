@@ -22,8 +22,10 @@ public class AllureBrowserEvidenceListener implements ITestListener {
                 || test.driver == null) {
             return;
         }
+        captureEvidence(test.driver, result.getName());
+    }
 
-        WebDriver driver = test.driver;
+    static void captureEvidence(WebDriver driver, String name) {
         try {
             if (driver instanceof TakesScreenshot screenshotDriver) {
                 byte[] screenshot = screenshotDriver.getScreenshotAs(OutputType.BYTES);
@@ -35,7 +37,7 @@ public class AllureBrowserEvidenceListener implements ITestListener {
                     new ByteArrayInputStream(currentUrl.getBytes(StandardCharsets.UTF_8)), ".txt");
         } catch (WebDriverException e) {
             LOGGER.log(Level.WARNING, "Could not capture browser evidence for failed test "
-                    + result.getName(), e);
+                    + name, e);
         }
     }
 }

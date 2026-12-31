@@ -170,6 +170,8 @@ and skipped tests are not retried. Retrying state-changing tests can create dupl
 earlier attempt changed the remote service before failing. Reports retain the failed attempts;
 a test that still fails after its retries fails the build. Run the isolated retry mechanism checks
 with `mvn test "-Dtest=RetryMechanismTest"`.
+Run the isolated home-page recovery checks with
+`mvn test "-Dtest=HomePageRecoveryTest" "-Dwait.seconds=1"`.
 
 The default test selection includes the `api` and `web` TestNG groups. The API and web suite sections
 run concurrently; tests inside them use their respective thread limits. Web tests clear downloads,
@@ -177,7 +179,8 @@ cookies, and browser storage before each case and reuse Chrome for the class; he
 default. An authenticated image-upload case is skipped unless `api.upload.username` and
 `api.upload.password` are supplied as JVM properties. Browser or driver setup failures are
 reported as test failures, not skipped. The APIs, website, and driver downloads require internet
-access and may occasionally be unavailable.
+access and may occasionally be unavailable. If the home page does not load, it is requested once
+more; a second failure is reported normally. Home-page setup failures also capture browser evidence.
 
 ## 4. View results
 
@@ -210,17 +213,20 @@ status breakdown can differ from Maven's.
 
 [Run the API and web tests workflow](https://github.com/PrashanthBandela/api-web-test-framework/actions/workflows/api-web-tests.yml)
 manually via **Actions → API and web tests → Run workflow**. The
-`api-and-web-integration-tests` job uses Java 21 and Chrome to run both TestNG
-groups against the default live API and website. It uses the `integration`
+`integration-tests` matrix runs the API and web groups in separate jobs using Java 21; only
+the web job requires Chrome. Both use the `integration`
 environment; configure any required environment approvals in GitHub. It does
 not supply image-upload credentials, so that optional test is skipped.
 
-The job uploads available TestNG and raw Allure results as
-`api-web-test-results`, including after test failure. It also generates and
-uploads `api-web-allure-report` when Allure results are available. The
+The jobs upload available TestNG and raw Allure results as `api-test-results`
+and `web-test-results`, including after test failure. The
+`generate-allure-report` job combines available results and uploads
+`api-web-allure-report`. The
 `deploy-allure-report` job publishes a successfully generated report from a
 default-branch manual run, even if tests fail. The published report is available
 at [GitHub Pages](https://prashanthbandela.github.io/api-web-test-framework/).
+Each Pages upload uses a run-attempt-specific artifact name so deployments can be retried without
+confusing it with an earlier upload.
 Before the first deployment, enable
 **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 Reports can contain request data, browser details, and attachments; Pages may

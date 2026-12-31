@@ -4,6 +4,7 @@ import com.example.framework.config.Config;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import java.util.logging.Logger;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
@@ -17,6 +18,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class AutomationExercisePage {
+    private static final Logger LOGGER = Logger.getLogger(AutomationExercisePage.class.getName());
     private static final By HOME_LINK = By.cssSelector("a[href='/']");
     private static final By PRODUCTS_LINK = By.cssSelector("a[href='/products']");
     private static final By CART_LINK = By.cssSelector("a[href='/view_cart']");
@@ -34,15 +36,16 @@ public class AutomationExercisePage {
 
     public void openHome() {
         for (int attempt = 0; attempt < 2; attempt++) {
-            driver.get(Config.get("web.baseUrl"));
             try {
+                driver.get(Config.get("web.baseUrl"));
                 wait.until(ExpectedConditions.visibilityOfElementLocated(PRODUCTS_LINK));
                 dismissConsentIfPresent();
                 return;
             } catch (TimeoutException failure) {
-                if (attempt > 0 || !isTemporarilyUnavailable()) {
+                if (attempt > 0) {
                     throw failure;
                 }
+                LOGGER.warning("Home page did not load; retrying once: " + failure.getMessage());
                 pauseBeforeRetry();
             }
         }

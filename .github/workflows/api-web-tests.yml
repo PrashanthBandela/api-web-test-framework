@@ -8,12 +8,14 @@ permissions:
   contents: read
 
 jobs:
-  api-and-web-integration-tests:
-    name: Run API and web integration tests
+  integration-tests:
+    name: Run ${{ matrix.suite }} integration tests
     runs-on: ubuntu-latest
     environment: integration
-    outputs:
-      pages_upload: ${{ steps.pages.outcome }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [api, web]
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -24,25 +26,55 @@ jobs:
           java-version: "21"
           cache: maven
       - name: Verify Chrome is available
+        if: ${{ matrix.suite == 'web' }}
         run: google-chrome --version
-      - name: Run API and browser tests
-        id: tests
-        run: mvn --batch-mode --no-transfer-progress clean test
+      - name: Run selected suite
+        run: mvn --batch-mode --no-transfer-progress clean test -Dgroups=${{ matrix.suite }}
       # Keep raw results even when Maven reports test failures.
       - name: Upload TestNG and raw Allure results
         if: ${{ always() && !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: api-web-test-results
+          name: ${{ matrix.suite }}-test-results
           path: |
             target/surefire-reports/
             target/allure-results/
           if-no-files-found: warn
+      - name: Upload raw Allure results for combined report
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-results-${{ matrix.suite }}
+          path: target/allure-results/
+          if-no-files-found: warn
+
+  generate-allure-report:
+    name: Generate combined Allure report
+    needs: integration-tests
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      pages_upload: ${{ steps.pages.outcome }}
+      pages_artifact_name: ${{ steps.pages-name.outputs.name }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Download raw Allure results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: allure-results-*
+          path: target/allure-results/
+          merge-multiple: true
       - name: Generate Allure report
         id: report
-        if: ${{ always() && !cancelled() && steps.tests.outcome != 'skipped' }}
         run: |
-          test -d target/allure-results
+          test -n "$(find target/allure-results -name '*-result.json' -print -quit)"
           mvn --batch-mode --no-transfer-progress allure:report
           test -s target/site/allure-maven-plugin/index.html
       - name: Upload Allure report
@@ -52,18 +84,23 @@ jobs:
           name: api-web-allure-report
           path: target/site/allure-maven-plugin/
           if-no-files-found: error
+      - name: Set Pages artifact name
+        id: pages-name
+        if: ${{ always() && !cancelled() && steps.report.outcome == 'success' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+        run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       # Only publish reports from manually run default-branch builds.
       - name: Upload Allure report for GitHub Pages
         id: pages
-        if: ${{ always() && !cancelled() && steps.report.outcome == 'success' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+        if: ${{ always() && !cancelled() && steps.pages-name.outcome == 'success' }}
         uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ steps.pages-name.outputs.name }}
           path: target/site/allure-maven-plugin/
 
   deploy-allure-report:
     name: Deploy Allure report to GitHub Pages
-    needs: api-and-web-integration-tests
-    if: ${{ always() && !cancelled() && needs.api-and-web-integration-tests.outputs.pages_upload == 'success' }}
+    needs: generate-allure-report
+    if: ${{ always() && !cancelled() && needs.generate-allure-report.outputs.pages_upload == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -78,3 +115,5 @@ jobs:
       - name: Deploy Allure report to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.generate-allure-report.outputs.pages_artifact_name }}
