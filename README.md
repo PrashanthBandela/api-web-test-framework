@@ -10,15 +10,21 @@
 [![API and web tests](https://github.com/PrashanthBandela/api-web-test-framework/actions/workflows/api-web-tests.yml/badge.svg)](https://github.com/PrashanthBandela/api-web-test-framework/actions/workflows/api-web-tests.yml)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Allure%20report-222?logo=github)](https://prashanthbandela.github.io/api-web-test-framework/)
 
-### [VIEW THE LIVE API AND WEB REPORT](https://prashanthbandela.github.io/api-web-test-framework/)
+<div align="center">
 
-[![View API and web report](https://img.shields.io/badge/VIEW_LIVE-API_AND_WEB_REPORT-4B32C3?style=for-the-badge&logo=githubpages&logoColor=white)](https://prashanthbandela.github.io/api-web-test-framework/)
+### [View the live API and web report](https://prashanthbandela.github.io/api-web-test-framework/)
+
+</div>
+
+---
 
 A Java test project combining positive and negative REST Assured checks for the Fruit Shop API with
 Selenium automation for all 26 published AutomationExercise scenarios, built with Maven and TestNG.
 
 See [Architecture and flowcharts](docs/architecture.md) for diagrams, test flows, and an explanation
 of every source and configuration file.
+
+---
 
 ## Software used and installation
 
@@ -35,6 +41,8 @@ of every source and configuration file.
 | Allure TestNG 2.35.6 and Allure Maven 2.18.0 | Generate the classic Allure Report 2 interface alongside TestNG's report. | Managed by Maven through `pom.xml`. |
 | Predic8 Fruit Shop API | Public REST API described by the included OpenAPI 3.0.3 specification. | No local install; tests require network access to the API. |
 | AutomationExercise | Public practice e-commerce site used by the browser scenarios. | No local install; tests require network access to the site. |
+
+---
 
 ## Architecture
 
@@ -78,6 +86,8 @@ properties taking precedence over `framework.properties`. The filtered TestNG su
 | `docs/fruit-shop-api-openapi.yaml` | Vendored OpenAPI 3.0.3 definition for the Fruit Shop API. |
 | `docs/architecture.md` | Detailed diagrams, execution flows, and file reference. |
 
+---
+
 ## 1. Prerequisites
 
 - JDK 21 or later and Maven 3.8 or later on `PATH`.
@@ -98,6 +108,8 @@ PowerShell. Set `JAVA_HOME` to the JDK directory if Maven cannot find Java. The 
 Maven dependencies; install [Google Chrome](https://www.google.com/chrome/) for web tests. Selenium
 Manager obtains a matching ChromeDriver when needed.
 
+---
+
 ## 2. Open the project directory
 
 From the repository root in PowerShell:
@@ -107,6 +119,8 @@ cd .\api-web-test-framework
 ```
 
 Or open `api-web-test-framework` as a Maven project in your IDE and use its terminal.
+
+---
 
 ## 3. Run tests
 
@@ -184,6 +198,8 @@ reported as test failures, not skipped. The APIs, website, and driver downloads 
 access and may occasionally be unavailable. If the home page does not load, it is requested once
 more; a second failure is reported normally. Home-page setup failures also capture browser evidence.
 
+---
+
 ## 4. View results
 
 Each Maven test run creates TestNG results and Allure results for the selected tests. The classic
@@ -235,6 +251,8 @@ Reports can contain request data, browser details, and attachments; Pages may
 be public, so publish only non-sensitive test results. These tests modify shared
 services, and failed or interrupted runs may leave test data behind.
 
+---
+
 ## Test targets
 
 - [Predic8 Fruit Shop API](https://api.predic8.de/api-docs/ui/fruit-shop-api-v2-2-0) documents
@@ -244,6 +262,8 @@ services, and failed or interrupted runs may leave test data behind.
 - [AutomationExercise](https://automationexercise.com/test_cases) is a public practice storefront.
   The web tests create unique test accounts and delete them after account-based scenarios. Payment
   details are synthetic test values.
+
+---
 
 ## Adapt it
 
@@ -264,6 +284,8 @@ Add API request methods under `src/main/java/com/example/framework/api`, page ob
 `web`, and TestNG tests under the corresponding `src/test/java` packages. Mark test methods with
 `@Test(groups = "api")` or `@Test(groups = "web")` to include them in the commands above.
 Keep credentials outside source control, and avoid logging secrets or personal data.
+
+---
 
 ## Troubleshooting
 
