@@ -7,12 +7,12 @@
 [![Selenium 4.55.0](https://img.shields.io/badge/Selenium-4.55.0-43B02A?logo=selenium&logoColor=white)](https://www.selenium.dev/)
 [![REST Assured 7.0.1](https://img.shields.io/badge/REST_Assured-7.0.1-4B32C3)](https://rest-assured.io/)
 [![TestNG 7.13.0](https://img.shields.io/badge/TestNG-7.13.0-EF6C00)](https://testng.org/)
-[![API and web tests](https://github.com/PrashanthBandela/api-web-test-framework/actions/workflows/api-web-tests.yml/badge.svg)](https://github.com/PrashanthBandela/api-web-test-framework/actions/workflows/api-web-tests.yml)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Allure%20report-222?logo=github)](https://prashanthbandela.github.io/api-web-test-framework/)
+[![API and web tests](https://github.com/PrashanthBandela/selenium-rest-assured-test-framework/actions/workflows/api-web-tests.yml/badge.svg)](https://github.com/PrashanthBandela/selenium-rest-assured-test-framework/actions/workflows/api-web-tests.yml)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Allure%20report-222?logo=github)](https://prashanthbandela.github.io/selenium-rest-assured-test-framework/)
 
 <div align="center">
 
-### [View the live API and web report](https://prashanthbandela.github.io/api-web-test-framework/)
+### [View the live API and web report](https://prashanthbandela.github.io/selenium-rest-assured-test-framework/)
 
 </div>
 
@@ -115,10 +115,10 @@ Manager obtains a matching ChromeDriver when needed.
 From the repository root in PowerShell:
 
 ```powershell
-cd .\api-web-test-framework
+cd .\selenium-rest-assured-test-framework
 ```
 
-Or open `api-web-test-framework` as a Maven project in your IDE and use its terminal.
+Or open `selenium-rest-assured-test-framework` as a Maven project in your IDE and use its terminal.
 
 ---
 
@@ -229,7 +229,7 @@ status breakdown can differ from Maven's.
 
 ### GitHub Actions and published report
 
-[Run the API and web tests workflow](https://github.com/PrashanthBandela/api-web-test-framework/actions/workflows/api-web-tests.yml)
+[Run the API and web tests workflow](https://github.com/PrashanthBandela/selenium-rest-assured-test-framework/actions/workflows/api-web-tests.yml)
 manually via **Actions → API and web tests → Run workflow**. The
 `integration-tests` matrix runs the API and web groups in separate jobs using Java 21; only
 the web job requires Chrome. Both use the `integration`
@@ -246,7 +246,7 @@ The `generate-allure-report` job combines available results and uploads
 `api-web-allure-report`. The
 `deploy-allure-report` job publishes a successfully generated report from a
 default-branch manual run, even if tests fail. The published report is available
-at [GitHub Pages](https://prashanthbandela.github.io/api-web-test-framework/).
+at [GitHub Pages](https://prashanthbandela.github.io/selenium-rest-assured-test-framework/).
 Each Pages upload uses a run-attempt-specific artifact name so deployments can be retried without
 confusing it with an earlier upload.
 Before the first deployment, enable
