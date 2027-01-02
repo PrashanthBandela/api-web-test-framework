@@ -2,12 +2,14 @@ package com.example.framework.web;
 
 import com.example.framework.config.Config;
 import java.io.IOException;
+import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -19,9 +21,11 @@ import org.testng.annotations.BeforeMethod;
 
 public abstract class AutomationExerciseTestBase {
     protected static final String PASSWORD = "TestPassword!123";
+    private static final AtomicLong VIDEO_SEQUENCE = new AtomicLong();
     protected WebDriver driver;
     protected AutomationExercisePage page;
     protected Path downloadDirectory;
+    private ScreenVideoRecorder videoRecorder;
 
     @BeforeClass(alwaysRun = true)
     public void setUp() throws IOException {
@@ -46,7 +50,7 @@ public abstract class AutomationExerciseTestBase {
     }
 
     @BeforeMethod(alwaysRun = true)
-    public void openFreshSession() throws IOException {
+    public void openFreshSession(Method testMethod) throws IOException {
         clearDownloads();
         String baseUrl = Config.get("web.baseUrl");
         if (driver.getCurrentUrl().startsWith(baseUrl)) {
@@ -54,6 +58,11 @@ public abstract class AutomationExerciseTestBase {
                     "window.localStorage.clear(); window.sessionStorage.clear();");
         }
         driver.manage().deleteAllCookies();
+        if (Config.videoRecording()) {
+            String filename = getClass().getSimpleName() + "-" + testMethod.getName()
+                    + "-" + VIDEO_SEQUENCE.incrementAndGet() + ".mp4";
+            videoRecorder = ScreenVideoRecorder.start(Path.of("target", "test-videos", filename));
+        }
         try {
             page.openHome();
         } catch (RuntimeException failure) {
@@ -63,9 +72,29 @@ public abstract class AutomationExerciseTestBase {
     }
 
     @AfterMethod(alwaysRun = true)
-    public void tearDown() {
-        if (page != null) {
-            page.deleteAccountIfLoggedIn();
+    public void tearDown() throws IOException {
+        RuntimeException cleanupFailure = null;
+        try {
+            if (page != null) {
+                page.deleteAccountIfLoggedIn();
+            }
+        } catch (RuntimeException failure) {
+            cleanupFailure = failure;
+        }
+        try {
+            if (videoRecorder != null) {
+                videoRecorder.stop();
+                videoRecorder = null;
+            }
+        } catch (IOException failure) {
+            if (cleanupFailure != null) {
+                cleanupFailure.addSuppressed(failure);
+            } else {
+                throw failure;
+            }
+        }
+        if (cleanupFailure != null) {
+            throw cleanupFailure;
         }
     }
 

@@ -28,8 +28,20 @@ jobs:
       - name: Verify Chrome is available
         if: ${{ matrix.suite == 'web' }}
         run: google-chrome --version
+      - name: Install FFmpeg for browser videos
+        if: ${{ matrix.suite == 'web' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg xvfb
       - name: Run selected suite
-        run: mvn --batch-mode --no-transfer-progress clean test -Dgroups=${{ matrix.suite }}
+        if: ${{ matrix.suite == 'api' }}
+        run: mvn --batch-mode --no-transfer-progress clean test -Dgroups=api
+      - name: Run web suite with video recording
+        if: ${{ matrix.suite == 'web' }}
+        run: |
+          xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
+            mvn --batch-mode --no-transfer-progress clean test \
+            -Dgroups=web -Dbrowser.headless=false -Dvideo.recording=true -Dweb.threads=1
       # Keep raw results even when Maven reports test failures.
       - name: Upload TestNG and raw Allure results
         if: ${{ always() && !cancelled() }}
@@ -39,6 +51,13 @@ jobs:
           path: |
             target/surefire-reports/
             target/allure-results/
+          if-no-files-found: warn
+      - name: Upload web test videos
+        if: ${{ always() && !cancelled() && matrix.suite == 'web' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-test-videos
+          path: target/test-videos/
           if-no-files-found: warn
       - name: Upload raw Allure results for combined report
         if: ${{ always() && !cancelled() }}

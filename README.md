@@ -238,7 +238,11 @@ not supply image-upload credentials, so that optional test is skipped.
 
 The jobs upload available TestNG and raw Allure results as `api-test-results`
 and `web-test-results`, including after test failure. The
-`generate-allure-report` job combines available results and uploads
+web job records each browser test as an MP4 and uploads the files as the
+`web-test-videos` artifact, including after test failure. Videos cover the browser
+display during each test and cleanup; API tests do not produce videos. The web job
+uses FFmpeg with a 1920×1080 Xvfb display and runs with one web class at a time.
+The `generate-allure-report` job combines available results and uploads
 `api-web-allure-report`. The
 `deploy-allure-report` job publishes a successfully generated report from a
 default-branch manual run, even if tests fail. The published report is available
@@ -290,6 +294,9 @@ Keep credentials outside source control, and avoid logging secrets or personal d
 ## Troubleshooting
 
 - **`mvn` or `java` not found:** install the missing tool and update `PATH` as described above.
+- **No web videos generated:** recording is enabled in the GitHub Actions web job. For local
+  recording, use Linux with FFmpeg and an X11 display, and set `-Dvideo.recording=true`; the
+  recorder writes one MP4 per web test under `target/test-videos`.
 - **Dependency or driver download fails:** check network access and any organization proxy settings.
   Selenium Manager needs a compatible ChromeDriver and Chrome installed on the machine.
 - **A test fails:** check that its target is reachable; public sites can change or be

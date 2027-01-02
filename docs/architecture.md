@@ -16,8 +16,10 @@ flowchart TD
     Rest --> Service["Predic8 Fruit Shop API"]
     WEBtests --> Page["AutomationExercisePage"]
     WEBtests --> Driver["ChromeDriver"]
+    WEBtests --> Video["Optional per-test FFmpeg recording"]
     Page --> Driver
     Driver --> Site["AutomationExercise"]
+    Video --> Videos["target/test-videos"]
     Client --> Config["Config"]
     Page --> Config
     WEBtests --> Config
@@ -40,7 +42,8 @@ flowchart TD
   account, navigation, product, cart, and checkout areas. `AutomationExerciseTestBase` owns shared
   browser setup, cleanup, and test data helpers; `AutomationExercisePage` encapsulates locators,
   interactions, and explicit waits. Chrome is reused per test class, with cookies and browser
-  storage cleared before each test.
+  storage cleared before each test. When enabled, FFmpeg records the X11 display to a separate MP4
+  for each test method.
 - **Configuration:** `Config` reads defaults from `framework.properties` and gives a JVM system
   property with the same name precedence.
 
@@ -53,7 +56,8 @@ flowchart TD
     Select --> API["API tests"]
     Select --> Web["Web tests"]
     API --> Check["TestNG records assertion results"]
-    Web --> Check
+    Web --> Video["Optional: record one MP4 per test"]
+    Video --> Check
     Check --> Report["Write TestNG and Allure results under target"]
     Report --> Result{"Any failure?"}
     Result -->|No| Pass["Maven build succeeds"]
@@ -69,6 +73,11 @@ The category groups also belong to their `api` or `web` parent group. See the
 `api.threads` controls parallel API methods; `web.threads` controls parallel web classes, with a
 separate Chrome session per class. Both default to `1`; increasing web threads opens more browser
 sessions and may trigger rate limits on the public practice site.
+
+Video recording is enabled in the GitHub Actions web job. It uses FFmpeg and Xvfb on a 1920×1080
+display, writes files under `target/test-videos`, and uploads them as `web-test-videos` even when
+tests fail. For local runs, set `-Dvideo.recording=true` on Linux with FFmpeg and an X11 display.
+The recorder does not support Windows or macOS.
 
 Each Maven test run removes previous Allure results and generated HTML before writing new results.
 Use `mvn allure:serve` to generate and view the current Allure report, or open the TestNG report
@@ -151,6 +160,7 @@ flowchart TD
 | `api.upload.password` | Not set | Optional Basic Auth password for positive product-image upload. |
 | `web.baseUrl` | `https://automationexercise.com` | URL opened by `AutomationExercisePage`. |
 | `browser.headless` | `true` | Run Chrome without a visible window; accepts `true` or `false`. |
+| `video.recording` | `false` | Record one Linux/X11 display video per web test with FFmpeg; disabled locally by default, enabled by the CI web job; accepts `true` or `false`. |
 | `wait.seconds` | `10` | Positive explicit-wait timeout, in seconds, for page elements. |
 
 The configuration values do not adapt the application-specific tests. For a different target,
@@ -176,6 +186,7 @@ Paths are relative to `api-web-test-framework`.
 | `src/main/java/com/example/framework/web/AutomationExercisePage.java` | Page actions, locators, form helpers, and explicit waits for the practice site. |
 | `src/test/java/com/example/framework/api/FruitShopApiTest.java` | Positive and negative API integration tests grouped by resource. |
 | `src/test/java/com/example/framework/web/AutomationExerciseTestBase.java` | Shared browser lifecycle, session reset, and account helpers. |
+| `src/test/java/com/example/framework/web/ScreenVideoRecorder.java` | Starts and stops an FFmpeg X11 recording for each web test method. |
 | `src/test/java/com/example/framework/web/AutomationExerciseAccountTest.java` | Registration, login, logout, and duplicate-account scenarios (1–5). |
 | `src/test/java/com/example/framework/web/AutomationExerciseNavigationTest.java` | Contact form, test-cases page, and scrolling scenarios (6–7, 25–26). |
 | `src/test/java/com/example/framework/web/AutomationExerciseProductTest.java` | Product details, search, categories, brands, and reviews (8–9, 18–19, 21). |

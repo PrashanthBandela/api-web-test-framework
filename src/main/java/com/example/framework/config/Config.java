@@ -39,6 +39,14 @@ public final class Config {
         return Boolean.parseBoolean(value);
     }
 
+    public static boolean videoRecording() {
+        String value = get("video.recording");
+        if (!"true".equalsIgnoreCase(value) && !"false".equalsIgnoreCase(value)) {
+            throw new IllegalArgumentException("video.recording must be true or false");
+        }
+        return Boolean.parseBoolean(value);
+    }
+
     public static int waitSeconds() {
         int seconds = Integer.parseInt(get("wait.seconds"));
         if (seconds <= 0) {
